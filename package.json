@@ -1,0 +1,13 @@
+{
+  "name": "job-digest-vercel",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "JOB DIGEST // Console de veille & scraping emploi multi-portails (Vercel Serverless + Apify + Design Martin Skeuomorphisme)",
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "node server-local.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

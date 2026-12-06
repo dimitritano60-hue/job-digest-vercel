@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOB DIGEST // Console Mobile &amp; Vercel Multi-Portails</title>
+  <meta name="description" content="Console de veille et scraping emploi multi-portails (Novojob, Projobivoire, Educarriere.ci, Ivoiremploi, Free-Work, Apify) — Design Martin Skeuomorphisme, mobile-responsive et transférable." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-stack no-print" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- 1. CONSOLE SUPÉRIEURE EN CUIR SURPIQUÉ -->
+    <header class="leather-console animate-panel">
+      <span class="screw tl" aria-hidden="true"></span>
+      <span class="screw tr" aria-hidden="true"></span>
+      <span class="screw bl" aria-hidden="true"></span>
+      <span class="screw br" aria-hidden="true"></span>
+
+      <div class="header-grid">
+        <div>
+          <div class="brand-plate mono">
+            <span>MARTIN SKEUO • VERCEL EDITION</span>
+            <span>|</span>
+            <span>15+ PORTAILS</span>
+          </div>
+          <h1>JOB DIGEST <span class="accent-plate">//</span> MULTI-SCRAPER</h1>
+          <p class="header-subtitle">
+            Veille &amp; scraping sur <strong>Novojob, Projobivoire, Educarriere.ci, Ivoiremploi, Afriqueemplois, Jobberman, Free-Work, Tekkit, LesJeudis</strong> + <strong>Apify</strong> (Indeed, LinkedIn, Emploi.ci, Intch).
+          </p>
+        </div>
+
+        <div class="telemetry-box">
+          <div id="status-badge" class="lcd-pill mono">
+            <span id="status-dot" class="led"></span>
+            <span id="status-text">PRÊT • MULTI-SITES</span>
+          </div>
+          <span id="last-run-label" class="telemetry-meta mono">
+            Dernière collecte : 06/12/2026
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. COMPTEURS LCD ENCASTRÉS -->
+    <section class="kpi-deck animate-panel" aria-label="Indicateurs de suivi" style="animation-delay:0.06s;">
+      <div class="kpi-module">
+        <p class="kpi-label mono">Total Offres</p>
+        <div class="lcd-screen"><p id="stat-total" class="lcd-value mono">0</p></div>
+      </div>
+      <div class="kpi-module">
+        <p class="kpi-label mono">Score Moyen</p>
+        <div class="lcd-screen"><p id="stat-avg-score" class="lcd-value mono">—<span class="unit">/10</span></p></div>
+      </div>
+      <div class="kpi-module">
+        <p class="kpi-label mono">À Contacter</p>
+        <div class="lcd-screen"><p id="stat-to-contact" class="lcd-value amber mono">0</p></div>
+      </div>
+      <div class="kpi-module">
+        <p class="kpi-label mono">Candidatures Envoyées</p>
+        <div class="lcd-screen"><p id="stat-sent" class="lcd-value sky mono">0</p></div>
+      </div>
+    </section>
+
+    <!-- 3. RACK PORTAILS & APIFY + TRANSFERT PORTABLE -->
+    <section class="hardware-panel animate-panel no-print" style="animation-delay:0.12s;">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <span class="stamped-badge mono">RACK 01</span>
+          <h2 class="panel-title">Portails Cibles, Apify &amp; Export Transférable</h2>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="transfer-html-btn" class="skeuo-btn emerald sm mono" title="Télécharger cette page avec toutes vos offres en 1 fichier HTML autonome">
+            📦 Transférer (HTML Autonome)
+          </button>
+          <button type="button" id="toggle-criteria-btn" class="skeuo-btn sm mono">
+            Critères / Config
+          </button>
+        </div>
+      </div>
+
+      <div class="recessed-well">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <strong class="mono" style="font-size:11.5px;text-transform:uppercase;color:var(--ink-secondary);">
+            Sélectionnez les portails à scraper en direct (Serverless Vercel)
+          </strong>
+          <span id="scraper-diag-badge" class="mono" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:7px;background:#faf8f2;border:1px solid #b5afa2;">
+            🟢 API Serverless prête
+          </span>
+        </div>
+
+        <div id="portal-matrix" class="portal-matrix">
+          <label class="portal-chip"><input type="checkbox" class="portal-cb" value="novojob" checked /><span>Novojob</span></label>
+          <label class="portal-chip"><input type="checkbox" class="portal-cb" value="projobivoire_banque" checked /><span>Projobivoire Banque</span></label>
+          <label class="portal-chip"><input type="checkbox" class="portal-cb" value="projobivoire_finance" checked /><span>Projobivoire Finance</span></label>
+          <label class="portal-chip"><input type="checkbox" class="portal-cb" value="educarriere" checked /><span>Educarriere.ci</span></label>
+          <label class="portal-chip"><input type="checkbox" class="portal-cb" value="ivoiremploi" checked /><span>Ivoiremploi.com</span></label>
+          <label class="portal-chip"><input type="checkbox" class="portal-cb" value="afriqueemplois" checked /><span>Afriqueemplois.com</span></label>
+          <label class="portal-chip"><input type="checkbox" class="portal-cb" value="jobivoire" /><span>Jobivoire.com</span></label>
+          <label class="portal-chip"><input type="checkbox" class="portal-cb" value="freework" checked /><span>Free-Work / Freelance-info</span></label>
+          <label class="portal-chip"><input type="checkbox" class="portal-cb" value="lesjeudis" /><span>Lesjeudis.com</span></label>
+          <label class="portal-chip"><input type="checkbox" class="portal-cb" value="tekkit" /><span>Tekkit.io</span></label>
+          <div class="portal-chip" title="Protégé Cloudflare : utiliser Apify"><span style="color:var(--ink-muted);">Emploi.ci / Indeed / LinkedIn / Intch</span><span class="badge-apify mono">Via Apify</span></div>
+        </div>
+
+        <div class="connector-grid">
+          <div class="connector-card">
+            <div class="connector-head">
+              <span class="engine-chip apify mono"><span id="led-apify" class="led"></span>APIFY (INDEED / LINKEDIN / EMPLOI.CI)</span>
+              <label class="toggle-wrap">
+                <input type="checkbox" id="apify-enabled-input" class="toggle-input" />
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                <span class="toggle-label mono">ON/OFF</span>
+              </label>
+            </div>
+            <div class="two-col">
+              <div>
+                <label for="apify-token-input" class="field-label mono">Apify Token</label>
+                <input type="password" id="apify-token-input" class="skeuo-input mono" placeholder="apify_api_..." />
+              </div>
+              <div>
+                <label for="apify-actor-input" class="field-label mono">Actor ID</label>
+                <input type="text" id="apify-actor-input" class="skeuo-input mono" value="bebity~linkedin-jobs-scraper" />
+              </div>
+            </div>
+          </div>
+
+          <div class="connector-card">
+            <div class="connector-head">
+              <span class="engine-chip playwright mono"><span class="led"></span>URLS PERSONNALISÉES</span>
+            </div>
+            <label for="custom-urls-input" class="field-label mono">Ajouter d'autres URLs à scraper (1 par ligne)</label>
+            <textarea id="custom-urls-input" rows="2" class="skeuo-textarea mono" placeholder="https://www.agenceemploijeunes.ci/offres-emploi"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div id="criteria-grid" class="criteria-grid">
+        <div class="criteria-card">
+          <div><label class="field-label mono">1. Intitulés</label><div id="tags-postes" class="tag-list"></div></div>
+          <div class="tag-add-row"><input type="text" data-cat="postes" class="add-tag-input skeuo-input" placeholder="+ Poste..." /><button type="button" data-cat="postes" class="add-tag-btn skeuo-btn sm">+</button></div>
+        </div>
+        <div class="criteria-card">
+          <div><label class="field-label mono">2. Secteurs &amp; Mots-clés</label><div id="tags-motsCles" class="tag-list"></div></div>
+          <div class="tag-add-row"><input type="text" data-cat="motsCles" class="add-tag-input skeuo-input" placeholder="+ Mot-clé..." /><button type="button" data-cat="motsCles" class="add-tag-btn skeuo-btn sm">+</button></div>
+        </div>
+        <div class="launch-deck">
+          <div>
+            <span class="stamped-badge mono" style="background:rgba(255,255,255,0.12);color:#ffd29d;">SCRAPING MULTI-SITES</span>
+            <p style="margin-top:8px;">Scrape les portails cochés, dédoublonne et calcule le score /10.</p>
+          </div>
+          <button type="button" id="run-search-btn" class="skeuo-btn primary" style="width:100%;padding:13px 16px;font-size:13.5px;">
+            🚀 SCRAPER LES PORTAILS &amp; SCORER
+          </button>
+        </div>
+      </div>
+
+      <div id="progress-panel" class="vu-meter hidden">
+        <div class="vu-head mono"><span id="progress-step-text">Initialisation...</span><span id="progress-percent">20%</span></div>
+        <div class="vu-track"><div id="progress-bar" class="vu-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- 4. FILTRES & EXPORTS -->
+    <section class="hardware-panel animate-panel no-print" style="padding:14px 18px;animation-delay:0.18s;">
+      <div class="filter-bar">
+        <div class="filter-cluster">
+          <div class="segmented">
+            <button type="button" data-loc="ALL" class="filter-loc-btn seg-btn active">Tous</button>
+            <button type="button" data-loc="Abidjan" class="filter-loc-btn seg-btn">Abidjan</button>
+            <button type="button" data-loc="Accra" class="filter-loc-btn seg-btn">Accra</button>
+            <button type="button" data-loc="Remote" class="filter-loc-btn seg-btn">Remote / Hybride</button>
+          </div>
+          <div class="segmented">
+            <button type="button" data-score="0" class="filter-score-btn seg-btn active">Tous</button>
+            <button type="button" data-score="7" class="filter-score-btn seg-btn">7+</button>
+            <button type="button" data-score="8" class="filter-score-btn seg-btn">8+</button>
+          </div>
+          <input type="text" id="search-filter-input" class="skeuo-input" style="width:210px;" placeholder="Filtrer poste, banque, PME..." />
+        </div>
+        <div class="btn-group">
+          <div class="segmented">
+            <button type="button" id="view-table-btn" class="seg-btn active">📊 Liste / Tableau</button>
+            <button type="button" id="view-cards-btn" class="seg-btn">📄 Fiches PDF</button>
+          </div>
+          <button type="button" id="export-csv-btn" class="skeuo-btn emerald sm mono">⬇️ CSV</button>
+          <button type="button" id="print-pdf-btn" class="skeuo-btn dark sm mono">🖨️ PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RÉSULTATS -->
+    <main class="animate-panel" style="animation-delay:0.24s;">
+      <div id="source-banner" class="status-ribbon">
+        <span id="source-banner-text">✅ 16 offres réelles vérifiées chargées (Novojob, Projobivoire, Educarriere.ci, Ivoiremploi.com, Jobberman, CharityJob, Free-Work).</span>
+        <span class="mono" style="font-size:11px;color:var(--ink-secondary);">Mobile-responsive • Cliquez pour noter</span>
+      </div>
+
+      <div id="table-view-container" class="table-chassis">
+        <div class="table-scroll">
+          <table class="jobs-table">
+            <thead>
+              <tr class="mono">
+                <th style="text-align:center;">Score</th>
+                <th>Source / Contrat</th>
+                <th>Poste / Mission</th>
+                <th>Organisation</th>
+                <th>Lieu</th>
+                <th>Mots-clés</th>
+                <th>Statut</th>
+                <th style="text-align:center;">Lien</th>
+              </tr>
+            </thead>
+            <tbody id="jobs-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="cards-view-container" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h2 class="panel-title">Fiches Détaillées — Export PDF</h2>
+          <span id="print-date-stamp" class="mono" style="font-size:12px;font-weight:700;color:var(--ink-secondary);"></span>
+        </div>
+        <div id="print-cards-container" class="cards-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODALE -->
+  <div id="detail-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:14px;border-bottom:1px solid rgba(31,29,26,0.14);">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <span id="modal-score-badge" class="score-dial high mono"></span>
+            <span id="modal-location-badge" class="loc-pill mono"></span>
+            <span id="modal-date-badge" class="kw-pill mono" style="margin:0;"></span>
+          </div>
+          <h3 id="modal-title" style="margin:0;font-size:1.25rem;font-weight:800;"></h3>
+          <p id="modal-org" class="mono" style="margin:5px 0 0;font-size:12px;color:var(--ink-secondary);"></p>
+        </div>
+        <button type="button" id="close-modal-btn" class="skeuo-btn sm mono">✕</button>
+      </div>
+      <div class="connector-card" style="margin-top:14px;"><span class="field-label mono" style="margin:0;">Résumé</span><p id="modal-summary" style="margin:0;font-size:13.5px;line-height:1.55;"></p></div>
+      <div style="margin-top:12px;"><span class="field-label mono">Mots-clés</span><div id="modal-tags" class="tag-list"></div></div>
+      <div class="two-col" style="margin-top:14px;align-items:end;">
+        <div>
+          <label for="modal-status-select" class="field-label mono">Statut</label>
+          <select id="modal-status-select" class="skeuo-select">
+            <option value="À contacter">🟡 À contacter</option>
+            <option value="Candidature envoyée">🟢 Candidature envoyée</option>
+            <option value="Relance prévue">🔵 Relance prévue</option>
+            <option value="Écarté">⚪ Écarté</option>
+          </select>
+        </div>
+        <a id="modal-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="skeuo-btn emerald mono" style="padding:10px 14px;">🔗 Ouvrir l'annonce ↗</a>
+      </div>
+      <div style="margin-top:14px;">
+        <label for="modal-notes-input" class="field-label mono">Notes personnelles</label>
+        <textarea id="modal-notes-input" rows="3" class="skeuo-textarea" placeholder="Vos notes..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
