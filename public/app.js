@@ -277,7 +277,9 @@ async function runMultiSiteScrape() {
   };
 
   try {
-    const resp = await fetch("/api/scrape", {
+    const isVercelOrLocalServer = location.protocol.startsWith("http") && (location.hostname.includes("vercel.app") || location.hostname === "localhost" || location.hostname === "127.0.0.1");
+    const apiEndpoint = isVercelOrLocalServer ? "/api/scrape" : "https://job-digest-gray.vercel.app/api/scrape";
+    const resp = await fetch(apiEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ criteria: state.criteria, portals, customUrls, apify })
