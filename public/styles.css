@@ -817,6 +817,7 @@ body {
 }
 
 .portal-name {
+  display: block;
   font-size: 13px;
   font-weight: 600;
   color: var(--text-primary);
@@ -826,8 +827,10 @@ body {
 }
 
 .portal-meta {
+  display: block;
   font-size: 11px;
   color: var(--text-muted);
+  margin-top: 2px;
 }
 
 /* Apple iOS Switch */
@@ -1160,16 +1163,30 @@ body {
 
 @media (max-width: 768px) {
   .app-container {
-    padding: 14px 14px 48px;
+    padding: 14px 12px 48px;
+    overflow-x: hidden;
+  }
+  .bento-layout > *,
+  .main-col > *,
+  .side-col > * {
+    min-width: 0;
+    max-width: 100%;
   }
   .topbar {
     flex-wrap: wrap;
+    gap: 12px;
   }
   .pill-nav {
     order: 3;
     width: 100%;
-    overflow-x: auto;
     justify-content: space-between;
+    padding: 4px;
+  }
+  .nav-pill-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+    flex: 1;
+    text-align: center;
   }
   .hero-row,
   .analytics-row,
