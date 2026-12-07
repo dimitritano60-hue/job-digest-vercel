@@ -11,156 +11,27 @@ const DEFAULT_CRITERIA = {
   contrats: ["Freelance", "Mission / Conseil"]
 };
 
-// 16 offres réelles scrapées sur Novojob, Projobivoire, Educarriere.ci, Ivoiremploi.com, Jobberman, CharityJob, Free-Work
 const VERIFIED_SCRAPED_JOBS = [
-  {
-    id: "nj-1", score: 8, sourceEngine: "Playwright",
-    title: "01 ANALYSTE CREDIT H/F",
-    organization: "BOA CI / Novojob", location: "Abidjan (Plateau)", contract: "CDI (Vivier)",
-    publishedDate: "30/11/2026",
-    summary: "Analyse contradictoire des dossiers de crédit (rentabilité, garanties, risques), reporting engagements et secrétariat du Comité de crédit.",
-    matchedKeywords: ["Banque", "Analyse financière", "Risque", "Conformité"],
-    url: "https://www.novojob.com/cote-d-ivoire/offres-d-emploi/offre-d-emploi/cote-d-ivoire/abidjan/136924-01-analyste-credit-h-f"
-  },
-  {
-    id: "nj-2", score: 8, sourceEngine: "Playwright",
-    title: "01 CHARGE DE CLIENTELE SENIOR PME H/F",
-    organization: "BOA CI / Novojob", location: "Abidjan (Plateau)", contract: "CDI (Vivier)",
-    publishedDate: "30/11/2026",
-    summary: "Accompagner le réseau d'agences sur le pilotage commercial PME, le suivi de la performance (PNB) et les actions marketing.",
-    matchedKeywords: ["Banque", "PME", "Service clientèle entreprise", "Risque"],
-    url: "https://www.novojob.com/cote-d-ivoire/offres-d-emploi/offre-d-emploi/cote-d-ivoire/abidjan/136928-01-charge-de-clientele-senior-pme-h-f"
-  },
-  {
-    id: "ed-1", score: 8, sourceEngine: "Playwright",
-    title: "Audit financier & diligences LCB/FT/Sanctions (GUDE-PME)",
-    organization: "GUDE-PME / Educarriere.ci", location: "Abidjan", contract: "Mission / Appel d'offres",
-    publishedDate: "03/12/2026 (Lim. 23/12)",
-    summary: "Recrutement pour l'audit financier, les diligences LCB/FT/Sanctions et le contrôle interne du projet Choose Africa 2 Côte d'Ivoire.",
-    matchedKeywords: ["PME", "Audit & contrôle permanent", "Conformité", "Analyse financière"],
-    url: "https://appelsdoffres.educarriere.ci/ao-1668-recrutement-d-un-cabinet-pour-l-audit-financier-des-diligences-lcb-ft-sanctions-du-systeme-de-controle-interne-et-de-la-passation-des-marches-du-projet-choose-africa-2-cote-d-ivoire-.html"
-  },
-  {
-    id: "jb-1", score: 8, sourceEngine: "Playwright",
-    title: "MSME Business Development Associate",
-    organization: "RecTrain Services / Jobberman Ghana", location: "Accra & Tema", contract: "Temps plein",
-    publishedDate: "03/12/2026",
-    summary: "Acquisition et gestion d'un portefeuille TPE/PME (MSME) pour dépôts, paiements et crédits, onboarding KYC et conformité.",
-    matchedKeywords: ["TPE", "PME", "Banque", "Microfinance", "Conformité"],
-    url: "https://www.jobberman.com.gh/listings/msme-business-development-associate-r8p77j"
-  },
-  {
-    id: "ed-2", score: 7, sourceEngine: "Playwright",
-    title: "Business Development Associate / Client Relations",
-    organization: "Genser Energy / Educarriere.ci", location: "Abidjan", contract: "Temps plein",
-    publishedDate: "04/12/2026 (Lim. 14/12)",
-    summary: "Développement commercial B2B et gestion de la relation clientèle entreprise grands comptes.",
-    matchedKeywords: ["Service clientèle entreprise", "PME", "Développement"],
-    url: "https://emploi.educarriere.ci/offre-159217-business-development-associate-client-relations.html"
-  },
-  {
-    id: "ed-3", score: 7, sourceEngine: "Playwright",
-    title: "ASSISTANT(E) COMPTABLE, RH ET ADMINISTRATIF(VE)",
-    organization: "ZINA SARL / Educarriere.ci", location: "Abidjan (Angré)", contract: "Emploi",
-    publishedDate: "04/12/2026",
-    summary: "Tenue comptable courante, suivi administratif et appui financier au sein d'une PME à Abidjan.",
-    matchedKeywords: ["Assistant financier", "PME", "Comptabilité"],
-    url: "https://emploi.educarriere.ci/offre-159411-assistant-e-comptable-rh-et-administratif-ve.html"
-  },
-  {
-    id: "ed-4", score: 7, sourceEngine: "Playwright",
-    title: "Expert en Financement du Développement & Partenariats Bailleurs",
-    organization: "Raynal & Fadika RH / Educarriere.ci", location: "Abidjan", contract: "Emploi / Conseil",
-    publishedDate: "03/12/2026 (Lim. 08/12)",
-    summary: "Structuration de financements, analyse financière de projets et coordination avec les bailleurs.",
-    matchedKeywords: ["Analyse financière", "Banque", "Financement"],
-    url: "https://emploi.educarriere.ci/offre-159352-expert-en-financement-du-developpement-et-partenariats-bailleurs.html"
-  },
-  {
-    id: "pj-1", score: 7, sourceEngine: "Playwright",
-    title: "Responsable Communication Marketing et Commercial (H/F)",
-    organization: "HR Business Center / Projobivoire", location: "Abidjan", contract: "Emploi",
-    publishedDate: "05/12/2026",
-    summary: "Pilotage de la stratégie marketing et commerciale, acquisition clients et visibilité B2B/B2C à Abidjan.",
-    matchedKeywords: ["Assistant marketing", "Marketing", "Commercial"],
-    url: "https://projobivoire.com/jobs/responsable-communication-marketing-et-commercial-h-f-hr-business-center-abidjan/"
-  },
-  {
-    id: "pj-2", score: 7, sourceEngine: "Playwright",
-    title: "Stagiaire Assistant Plan de Continuité d'Activité (H/F)",
-    organization: "NSIA Banque / Projobivoire", location: "Abidjan", contract: "Stage",
-    publishedDate: "04/12/2026",
-    summary: "Appui à la gestion des risques opérationnels, conformité et plan de continuité d'activité bancaire.",
-    matchedKeywords: ["Banque", "Risque", "Conformité", "Audit & contrôle permanent"],
-    url: "https://projobivoire.com/jobs/stagiaire-assistant-plan-de-continuite-dactivite-h-f-nsia-banque-abidjan/"
-  },
-  {
-    id: "iv-1", score: 7, sourceEngine: "Playwright",
-    title: "Chargé de stratégie marketing",
-    organization: "HRF Partners / Ivoiremploi.com", location: "Abidjan", contract: "CDD",
-    publishedDate: "04/12/2026",
-    summary: "Élaboration et déploiement de campagnes marketing et acquisition client à Abidjan.",
-    matchedKeywords: ["Assistant marketing", "Marketing", "Abidjan"],
-    url: "https://ivoiremploi.com/06-charge-de-strategie-marketing-hrf-partners/"
-  },
-  {
-    id: "jb-2", score: 7, sourceEngine: "Playwright",
-    title: "Senior Credit Officer",
-    organization: "Employeur anonyme / Jobberman Ghana", location: "Accra & Tema", contract: "Temps plein",
-    publishedDate: "05/12/2026 (Lim. 07/12)",
-    summary: "Évaluation de solvabilité PME/Corporate (bilans, cash-flows, ratios), structuration de crédits et suivi des risques.",
-    matchedKeywords: ["Banque", "PME", "Analyse financière", "Risque"],
-    url: "https://www.jobberman.com.gh/listings/senior-credit-officer-k846mv"
-  },
-  {
-    id: "pj-3", score: 6, sourceEngine: "Playwright",
-    title: "Assistant Paie (H/F)",
-    organization: "SIVOP / Projobivoire", location: "Abidjan", contract: "Emploi",
-    publishedDate: "04/12/2026",
-    summary: "Traitement de la paie, déclarations sociales/fiscales et conformité administrative à Abidjan.",
-    matchedKeywords: ["Assistant financier", "Conformité", "Abidjan"],
-    url: "https://projobivoire.com/jobs/assistant-paie-h-f-sivop-abidjan/"
-  },
-  {
-    id: "iv-2", score: 6, sourceEngine: "Playwright",
-    title: "Gestionnaire locatif (administratif, financier & recouvrement)",
-    organization: "TRABAD / Ivoiremploi.com", location: "Abidjan", contract: "CDI",
-    publishedDate: "03/12/2026",
-    summary: "Gestion administrative, suivi financier des loyers et recouvrement des créances clients.",
-    matchedKeywords: ["Recouvrement", "Analyse financière", "Abidjan"],
-    url: "https://ivoiremploi.com/15-gestionnaire-locatif-trabad/"
-  },
-  {
-    id: "cj-1", score: 6, sourceEngine: "Gemini",
-    title: "Finance Assistant",
-    organization: "Not For Profit People / CharityJob", location: "Remote (UK requis)", contract: "CDD 12 mois",
-    publishedDate: "01/12/2026",
-    summary: "Comptabilité multi-devises (QuickBooks/Xero), rapprochements bancaires et dossiers d'audit.",
-    matchedKeywords: ["Assistant financier", "Audit & contrôle permanent", "Remote"],
-    url: "https://www.charityjob.co.uk/jobs/not-for-profit-people/finance-assistant/1092526"
-  },
-  {
-    id: "jb-3", score: 6, sourceEngine: "Gemini",
-    title: "Assistant Administrator (Ghana Office)",
-    organization: "Terraformation / Jobberman Ghana", location: "Accra", contract: "Contrat temporaire / Mission",
-    publishedDate: "05/12/2026",
-    summary: "Coordination administrative du bureau d'Accra, contrôle des factures, suivi budgétaire et conformité.",
-    matchedKeywords: ["Assistanat", "Conformité", "Mission"],
-    url: "https://www.jobberman.com.gh/listings/assistant-administrator-ghana-office-4nzp2z"
-  },
-  {
-    id: "fw-1", score: 5, sourceEngine: "Playwright",
-    title: "Consultant ALM Treasury / Support Applicatif Front & Middle Office",
-    organization: "Net technologie / Free-Work", location: "Paris (Hybride / Remote partiel)", contract: "Freelance (6 mois)",
-    publishedDate: "03/12/2026",
-    summary: "Support Front & Middle Office, validation des calculs de risques (taux/liquidité) et qualité des données.",
-    matchedKeywords: ["Freelance", "Banque", "Middle office", "Risque"],
-    url: "https://www.free-work.com/fr/tech-it/job-mission/consultant-microsoft-sharepoint-365/consultant-alm-treasury-support-applicatif-front-office"
-  }
+  { id: "nj-1", score: 8, sourceEngine: "Novojob", title: "01 ANALYSTE CREDIT H/F", organization: "BOA CI", location: "Abidjan", contract: "CDI (Vivier)", publishedDate: "30/11/2026", summary: "Analyse contradictoire des dossiers de crédit (rentabilité, garanties, risques), reporting engagements et secrétariat du Comité de crédit.", matchedKeywords: ["Banque", "Analyse financière", "Risque", "Conformité"], url: "https://www.novojob.com/cote-d-ivoire/offres-d-emploi/offre-d-emploi/cote-d-ivoire/abidjan/136924-01-analyste-credit-h-f" },
+  { id: "nj-2", score: 8, sourceEngine: "Novojob", title: "01 CHARGE DE CLIENTELE SENIOR PME H/F", organization: "BOA CI", location: "Abidjan", contract: "CDI (Vivier)", publishedDate: "30/11/2026", summary: "Accompagner le réseau d'agences sur le pilotage commercial PME, le suivi de la performance (PNB) et les actions marketing.", matchedKeywords: ["Banque", "PME", "Service clientèle", "Risque"], url: "https://www.novojob.com/cote-d-ivoire/offres-d-emploi/offre-d-emploi/cote-d-ivoire/abidjan/136928-01-charge-de-clientele-senior-pme-h-f" },
+  { id: "ed-1", score: 8, sourceEngine: "Educarriere.ci", title: "Audit financier & diligences LCB/FT/Sanctions (GUDE-PME)", organization: "GUDE-PME", location: "Abidjan", contract: "Mission / AO", publishedDate: "03/12/2026", summary: "Recrutement pour l'audit financier, les diligences LCB/FT/Sanctions et le contrôle interne du projet Choose Africa 2 Côte d'Ivoire.", matchedKeywords: ["PME", "Audit", "Conformité", "Analyse financière"], url: "https://appelsdoffres.educarriere.ci/ao-1668-recrutement-d-un-cabinet-pour-l-audit-financier-des-diligences-lcb-ft-sanctions-du-systeme-de-controle-interne-et-de-la-passation-des-marches-du-projet-choose-africa-2-cote-d-ivoire-.html" },
+  { id: "jb-1", score: 8, sourceEngine: "Jobberman", title: "MSME Business Development Associate", organization: "RecTrain Services", location: "Accra", contract: "Temps plein", publishedDate: "03/12/2026", summary: "Acquisition et gestion d'un portefeuille TPE/PME (MSME) pour dépôts, paiements et crédits, onboarding KYC et conformité.", matchedKeywords: ["TPE", "PME", "Banque", "Microfinance", "Conformité"], url: "https://www.jobberman.com.gh/listings/msme-business-development-associate-r8p77j" },
+  { id: "ed-2", score: 7, sourceEngine: "Educarriere.ci", title: "Business Development Associate / Client Relations", organization: "Genser Energy", location: "Abidjan", contract: "Temps plein", publishedDate: "04/12/2026", summary: "Développement commercial B2B et gestion de la relation clientèle entreprise grands comptes.", matchedKeywords: ["Service clientèle", "PME", "B2B"], url: "https://emploi.educarriere.ci/offre-159217-business-development-associate-client-relations.html" },
+  { id: "ed-3", score: 7, sourceEngine: "Educarriere.ci", title: "ASSISTANT(E) COMPTABLE, RH ET ADMINISTRATIF(VE)", organization: "ZINA SARL", location: "Abidjan", contract: "Emploi", publishedDate: "04/12/2026", summary: "Tenue comptable courante, suivi administratif et appui financier au sein d'une PME à Abidjan.", matchedKeywords: ["Assistant financier", "PME", "Comptabilité"], url: "https://emploi.educarriere.ci/offre-159411-assistant-e-comptable-rh-et-administratif-ve.html" },
+  { id: "ed-4", score: 7, sourceEngine: "Educarriere.ci", title: "Expert en Financement du Développement & Bailleurs", organization: "Raynal & Fadika RH", location: "Abidjan", contract: "Conseil", publishedDate: "03/12/2026", summary: "Structuration de financements, analyse financière de projets et coordination avec les bailleurs.", matchedKeywords: ["Analyse financière", "Banque", "Financement"], url: "https://emploi.educarriere.ci/offre-159352-expert-en-financement-du-developpement-et-partenariats-bailleurs.html" },
+  { id: "pj-1", score: 7, sourceEngine: "Projobivoire", title: "Responsable Communication Marketing & Commercial (H/F)", organization: "HR Business Center", location: "Abidjan", contract: "Emploi", publishedDate: "05/12/2026", summary: "Pilotage de la stratégie marketing et commerciale, acquisition clients et visibilité B2B/B2C à Abidjan.", matchedKeywords: ["Marketing", "Commercial", "Abidjan"], url: "https://projobivoire.com/jobs/responsable-communication-marketing-et-commercial-h-f-hr-business-center-abidjan/" },
+  { id: "pj-2", score: 7, sourceEngine: "Projobivoire", title: "Stagiaire Assistant Plan de Continuité d'Activité (H/F)", organization: "NSIA Banque", location: "Abidjan", contract: "Stage", publishedDate: "04/12/2026", summary: "Appui à la gestion des risques opérationnels, conformité et plan de continuité d'activité bancaire.", matchedKeywords: ["Banque", "Risque", "Conformité", "Audit"], url: "https://projobivoire.com/jobs/stagiaire-assistant-plan-de-continuite-dactivite-h-f-nsia-banque-abidjan/" },
+  { id: "iv-1", score: 7, sourceEngine: "Ivoiremploi", title: "Chargé de stratégie marketing", organization: "HRF Partners", location: "Abidjan", contract: "CDD", publishedDate: "04/12/2026", summary: "Élaboration et déploiement de campagnes marketing et acquisition client à Abidjan.", matchedKeywords: ["Marketing", "Abidjan"], url: "https://ivoiremploi.com/06-charge-de-strategie-marketing-hrf-partners/" },
+  { id: "jb-2", score: 7, sourceEngine: "Jobberman", title: "Senior Credit Officer", organization: "Employeur anonyme", location: "Accra", contract: "Temps plein", publishedDate: "05/12/2026", summary: "Évaluation de solvabilité PME/Corporate (bilans, cash-flows, ratios), structuration de crédits et suivi des risques.", matchedKeywords: ["Banque", "PME", "Analyse financière", "Risque"], url: "https://www.jobberman.com.gh/listings/senior-credit-officer-k846mv" },
+  { id: "pj-3", score: 6, sourceEngine: "Projobivoire", title: "Assistant Paie (H/F)", organization: "SIVOP", location: "Abidjan", contract: "Emploi", publishedDate: "04/12/2026", summary: "Traitement de la paie, déclarations sociales/fiscales et conformité administrative à Abidjan.", matchedKeywords: ["Assistant financier", "Conformité"], url: "https://projobivoire.com/jobs/assistant-paie-h-f-sivop-abidjan/" },
+  { id: "iv-2", score: 6, sourceEngine: "Ivoiremploi", title: "Gestionnaire locatif (financier & recouvrement)", organization: "TRABAD", location: "Abidjan", contract: "CDI", publishedDate: "03/12/2026", summary: "Gestion administrative, suivi financier des loyers et recouvrement des créances clients.", matchedKeywords: ["Recouvrement", "Analyse financière"], url: "https://ivoiremploi.com/15-gestionnaire-locatif-trabad/" },
+  { id: "cj-1", score: 6, sourceEngine: "CharityJob", title: "Finance Assistant", organization: "Not For Profit People", location: "Remote (UK)", contract: "CDD 12 mois", publishedDate: "01/12/2026", summary: "Comptabilité multi-devises (QuickBooks/Xero), rapprochements bancaires et dossiers d'audit.", matchedKeywords: ["Assistant financier", "Audit", "Remote"], url: "https://www.charityjob.co.uk/jobs/not-for-profit-people/finance-assistant/1092526" },
+  { id: "jb-3", score: 6, sourceEngine: "Jobberman", title: "Assistant Administrator (Ghana Office)", organization: "Terraformation", location: "Accra", contract: "Mission / CDD", publishedDate: "05/12/2026", summary: "Coordination administrative du bureau d'Accra, contrôle des factures, suivi budgétaire et conformité.", matchedKeywords: ["Assistanat", "Conformité", "Mission"], url: "https://www.jobberman.com.gh/listings/assistant-administrator-ghana-office-4nzp2z" },
+  { id: "fw-1", score: 5, sourceEngine: "Free-Work", title: "Consultant ALM Treasury / Front & Middle Office", organization: "Net technologie", location: "Remote / Hybride", contract: "Freelance", publishedDate: "03/12/2026", summary: "Support Front & Middle Office, validation des calculs de risques (taux/liquidité) et qualité des données.", matchedKeywords: ["Freelance", "Banque", "Middle office", "Risque"], url: "https://www.free-work.com/fr/tech-it/job-mission/consultant-microsoft-sharepoint-365/consultant-alm-treasury-support-applicatif-front-office" }
 ];
 
 const EMBEDDED_JOBS = window.__PRELOADED_JOBS__ || VERIFIED_SCRAPED_JOBS;
-const STORAGE_KEYS = { CRIT: "vercel_jd_crit_v1", JOBS: "vercel_jd_jobs_v1", TRACK: "vercel_jd_track_v1" };
+const STORAGE_KEYS = { CRIT: "eth_jd_crit_v1", JOBS: "eth_jd_jobs_v1", TRACK: "eth_jd_track_v1" };
 const loadS = (k, f) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } };
 const saveS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
@@ -180,35 +51,15 @@ const getTrack = (id) => state.tracking[id] || (state.tracking[id] = { status: "
 function showToast(msg, type = "ok") {
   const stack = document.getElementById("toast-container");
   const el = document.createElement("div");
-  el.className = `toast-tape ${type} mono`;
+  el.className = `toast ${type}`;
   el.textContent = msg;
   stack.appendChild(el);
-  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 3200);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 240); }, 3000);
 }
 
 function setStatus(busy, label) {
-  document.getElementById("status-badge").classList.toggle("is-busy", busy);
-  document.getElementById("status-dot").className = busy ? "led amber" : "led";
+  document.getElementById("status-dot").classList.toggle("busy", busy);
   document.getElementById("status-text").textContent = label;
-}
-
-function renderCriteria() {
-  ["postes", "motsCles"].forEach((cat) => {
-    const box = document.getElementById(`tags-${cat}`);
-    if (!box) return;
-    box.innerHTML = "";
-    state.criteria[cat].forEach((val, idx) => {
-      const sp = document.createElement("span");
-      sp.className = "tag-pill";
-      sp.innerHTML = `<span>${esc(val)}</span><button type="button" class="tag-remove">×</button>`;
-      sp.querySelector("button").onclick = () => {
-        state.criteria[cat].splice(idx, 1);
-        saveS(STORAGE_KEYS.CRIT, state.criteria);
-        renderCriteria();
-      };
-      box.appendChild(sp);
-    });
-  });
 }
 
 function getFiltered() {
@@ -229,10 +80,88 @@ function getFiltered() {
   });
 }
 
+function renderCharts() {
+  // 1. Bar Flow Chart (Distribution par score)
+  const buckets = [
+    { label: "5/10", min: 1, max: 5, count: 0 },
+    { label: "6/10", min: 6, max: 6, count: 0 },
+    { label: "7/10", min: 7, max: 7, count: 0 },
+    { label: "8/10", min: 8, max: 8, count: 0 },
+    { label: "9-10", min: 9, max: 10, count: 0 }
+  ];
+  state.jobs.forEach((j) => {
+    const b = buckets.find((x) => j.score >= x.min && j.score <= x.max);
+    if (b) b.count++;
+  });
+  const maxC = Math.max(1, ...buckets.map((b) => b.count));
+  const chartBox = document.getElementById("score-bar-chart");
+  chartBox.innerHTML = buckets
+    .map((b, i) => {
+      const h = Math.max(24, Math.round((b.count / maxC) * 124));
+      const isPeak = b.count === maxC && b.count > 0;
+      return `
+        <div class="bar-col">
+          <div class="bar-pill ${isPeak ? "peak" : ""}" style="height:${h}px;animation-delay:${i * 0.06}s;">
+            <span class="bar-val tnum">${b.count}</span>
+          </div>
+          <span class="bar-lbl">${b.label}</span>
+        </div>
+      `;
+    })
+    .join("");
+
+  // 2. Donut Split Chart (Répartition par zone)
+  let abidjan = 0, accra = 0, remote = 0, autre = 0;
+  state.jobs.forEach((j) => {
+    const l = (j.location || "").toLowerCase();
+    if (l.includes("abidjan")) abidjan++;
+    else if (l.includes("accra")) accra++;
+    else if (l.includes("remote") || l.includes("télétravail") || l.includes("hybride")) remote++;
+    else autre++;
+  });
+  const total = Math.max(1, state.jobs.length);
+  const segs = [
+    { name: "Abidjan", val: abidjan, color: "#73f2cf" },
+    { name: "Accra", val: accra, color: "#f7c948" },
+    { name: "Remote", val: remote, color: "#c29dff" },
+    { name: "Autres", val: autre, color: "#ff6b6b" }
+  ];
+
+  const r = 46;
+  const circ = 2 * Math.PI * r;
+  let offset = 0;
+  const svg = document.getElementById("zone-donut-svg");
+  svg.innerHTML =
+    `<circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14" />` +
+    segs
+      .filter((s) => s.val > 0)
+      .map((s) => {
+        const len = (s.val / total) * circ;
+        const el = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${s.color}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${Math.max(2, len - 4)} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 60 60)" />`;
+        offset += len;
+        return el;
+      })
+      .join("");
+
+  document.getElementById("donut-total").textContent = state.jobs.length;
+  document.getElementById("zone-legend").innerHTML = segs
+    .map((s) => {
+      const pct = Math.round((s.val / total) * 100);
+      return `
+        <div class="legend-item">
+          <span class="legend-name">${s.name}</span>
+          <span class="legend-val tnum"><span class="legend-tick" style="background:${s.color};"></span>${pct}%</span>
+        </div>
+      `;
+    })
+    .join("");
+}
+
 function renderAll() {
   const jobs = getFiltered();
   const total = state.jobs.length;
   const avg = total ? (state.jobs.reduce((a, j) => a + j.score, 0) / total).toFixed(1) : "—";
+  const topCount = state.jobs.filter((j) => j.score >= 8).length;
   let toC = 0, sent = 0;
   state.jobs.forEach((j) => {
     const st = getTrack(j.id).status;
@@ -241,69 +170,87 @@ function renderAll() {
   });
 
   document.getElementById("stat-total").textContent = total;
-  document.getElementById("stat-avg-score").innerHTML = `${avg}<span class="unit">/10</span>`;
+  document.getElementById("stat-avg-score").innerHTML = `${avg}<span style="font-size:0.95rem;color:var(--text-secondary);">/10</span>`;
+  document.getElementById("stat-high-pill").textContent = `${topCount} top 8+`;
   document.getElementById("stat-to-contact").textContent = toC;
   document.getElementById("stat-sent").textContent = sent;
+  document.getElementById("filtered-count").textContent = jobs.length;
 
-  const tbody = document.getElementById("jobs-table-body");
-  tbody.innerHTML = "";
+  const activePortals = document.querySelectorAll(".portal-cb:checked").length;
+  document.getElementById("active-portals-count").textContent = `${activePortals} actifs`;
 
+  renderCharts();
+
+  const list = document.getElementById("offers-list");
+  list.innerHTML = "";
   jobs.forEach((j, i) => {
-    const tr = document.createElement("tr");
-    tr.style.animationDelay = `${Math.min(i * 0.03, 0.3)}s`;
     const track = getTrack(j.id);
-    tr.innerHTML = `
-      <td data-label="Score" style="text-align:center;"><span class="score-dial ${scoreClass(j.score)} mono">${j.score}/10</span></td>
-      <td data-label="Source / Contrat"><span class="engine-chip playwright mono">${esc(j.sourceEngine || "Web")}</span><div class="mono" style="font-size:10.5px;color:var(--ink-secondary);margin-top:6px;">${esc(j.contract)}</div></td>
-      <td data-label="Poste / Mission" style="min-width:220px;"><div class="job-title">${esc(j.title)}</div><p class="job-summary">${esc(j.summary)}</p></td>
-      <td data-label="Organisation"><div style="font-weight:700;">${esc(j.organization)}</div><div class="mono" style="font-size:11px;color:var(--ink-muted);margin-top:4px;">${esc(j.publishedDate)}</div></td>
-      <td data-label="Lieu"><span class="loc-pill mono">${esc(j.location)}</span></td>
-      <td data-label="Mots-clés" style="max-width:190px;">${(j.matchedKeywords || []).slice(0, 4).map((k) => `<span class="kw-pill mono">${esc(k)}</span>`).join("")}</td>
-      <td data-label="Statut" data-no-modal="true" style="min-width:155px;">
-        <select class="skeuo-select row-st mono" style="padding:6px 8px;font-size:11px;">
-          <option value="À contacter" ${track.status === "À contacter" ? "selected" : ""}>🟡 À contacter</option>
-          <option value="Candidature envoyée" ${track.status === "Candidature envoyée" ? "selected" : ""}>🟢 Candidature envoyée</option>
-          <option value="Relance prévue" ${track.status === "Relance prévue" ? "selected" : ""}>🔵 Relance prévue</option>
-          <option value="Écarté" ${track.status === "Écarté" ? "selected" : ""}>⚪ Écarté</option>
-        </select>
-      </td>
-      <td data-label="Lien Direct" data-no-modal="true" style="text-align:center;">
-        ${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" class="skeuo-btn sm mono">Ouvrir ↗</a>` : "N/A"}
-      </td>
+    const row = document.createElement("div");
+    row.className = "offer-item";
+    row.style.animationDelay = `${Math.min(i * 0.025, 0.28)}s`;
+    row.innerHTML = `
+      <div class="score-badge ${scoreClass(j.score)} tnum">${j.score}/10</div>
+      <div class="offer-main">
+        <p class="offer-title">${esc(j.title)}</p>
+        <p class="offer-sub">${esc(j.organization)} • ${esc(j.contract)} • ${esc(j.publishedDate)}</p>
+        <div class="offer-tags">
+          ${(j.matchedKeywords || []).slice(0, 3).map((k) => `<span class="mini-tag">${esc(k)}</span>`).join("")}
+        </div>
+      </div>
+      <span class="loc-badge">${esc(j.location)}</span>
+      <select class="dark-select row-st" data-no-modal="true" style="padding:7px 10px;font-size:12px;">
+        <option value="À contacter" ${track.status === "À contacter" ? "selected" : ""}>À contacter</option>
+        <option value="Candidature envoyée" ${track.status === "Candidature envoyée" ? "selected" : ""}>Envoyée</option>
+        <option value="Relance prévue" ${track.status === "Relance prévue" ? "selected" : ""}>Relance</option>
+        <option value="Écarté" ${track.status === "Écarté" ? "selected" : ""}>Écarté</option>
+      </select>
+      <a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" data-no-modal="true" class="pill-btn ghost sm">Voir ↗</a>
     `;
-    tr.querySelector(".row-st").onchange = (e) => {
+    row.querySelector(".row-st").onchange = (e) => {
+      e.stopPropagation();
       state.tracking[j.id] = { ...getTrack(j.id), status: e.target.value };
       saveS(STORAGE_KEYS.TRACK, state.tracking);
       renderAll();
       showToast(`Statut : ${e.target.value}`);
     };
-    tr.onclick = (e) => { if (!e.target.closest("[data-no-modal='true']")) openModal(j.id); };
-    tbody.appendChild(tr);
+    row.onclick = (e) => { if (!e.target.closest("[data-no-modal='true']")) openModal(j.id); };
+    list.appendChild(row);
   });
 
-  const cards = document.getElementById("print-cards-container");
-  document.getElementById("print-date-stamp").textContent = `Généré le ${new Date().toLocaleDateString("fr-FR")} • ${jobs.length} offre(s)`;
-  cards.innerHTML = "";
-  jobs.forEach((j) => {
-    const tr = getTrack(j.id);
-    const c = document.createElement("article");
-    c.className = "index-card";
-    c.innerHTML = `
-      <div>
-        <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-          <span class="score-dial ${scoreClass(j.score)} mono">${j.score}/10</span>
-          <span class="loc-pill mono">${esc(j.location)} • ${esc(j.contract)}</span>
+  const pdfBox = document.getElementById("print-cards-container");
+  pdfBox.innerHTML = jobs
+    .map((j) => `
+      <article class="pdf-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <span class="score-badge ${scoreClass(j.score)} tnum" style="width:auto;height:auto;padding:4px 10px;">${j.score}/10</span>
+            <span class="loc-badge">${esc(j.location)} • ${esc(j.contract)}</span>
+          </div>
+          <h3 style="margin:0;font-size:1rem;font-weight:700;">${esc(j.title)}</h3>
+          <p style="margin:4px 0 10px;font-size:12px;color:var(--text-secondary);">${esc(j.organization)} — ${esc(j.publishedDate)}</p>
+          <p style="margin:0;font-size:13px;line-height:1.5;color:var(--text-secondary);">${esc(j.summary)}</p>
         </div>
-        <h3 style="margin:0;font-size:1.05rem;font-weight:800;">${esc(j.title)}</h3>
-        <p class="mono" style="margin:5px 0 0;font-size:11.5px;color:var(--ink-secondary);">${esc(j.organization)} — ${esc(j.publishedDate)}</p>
-        <p style="margin:10px 0 0;font-size:13px;line-height:1.5;">${esc(j.summary)}</p>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #d7d0c2;">
-        <span class="mono" style="font-size:11.5px;font-weight:700;">Statut : ${esc(tr.status)}</span>
-        ${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" class="skeuo-btn sm mono">Lien direct ↗</a>` : ""}
-      </div>
-    `;
-    cards.appendChild(c);
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border-subtle);">
+          <span style="font-size:12px;color:var(--text-secondary);">${esc(getTrack(j.id).status)}</span>
+          <a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" class="pill-btn ghost sm">Lien direct ↗</a>
+        </div>
+      </article>
+    `)
+    .join("");
+}
+
+function renderKeywords() {
+  const box = document.getElementById("tags-motsCles");
+  if (!box) return;
+  box.innerHTML = state.criteria.motsCles
+    .map((k, idx) => `<span class="mini-tag" style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;">${esc(k)} <button type="button" data-idx="${idx}" class="rm-kw" style="background:none;border:none;color:#ff6b6b;cursor:pointer;font-weight:700;">×</button></span>`)
+    .join("");
+  box.querySelectorAll(".rm-kw").forEach((b) => {
+    b.onclick = () => {
+      state.criteria.motsCles.splice(Number(b.dataset.idx), 1);
+      saveS(STORAGE_KEYS.CRIT, state.criteria);
+      renderKeywords();
+    };
   });
 }
 
@@ -316,16 +263,16 @@ async function runMultiSiteScrape() {
 
   btn.disabled = true;
   panel.classList.remove("hidden");
-  setStatus(true, "SCRAPING MULTI-PORTAILS...");
+  setStatus(true, "Scraping...");
   const step = (p, m) => { bar.style.width = `${p}%`; pct.textContent = `${p}%`; txt.textContent = m; };
-  step(25, "1/2 • Interrogation des portails sélectionnés...");
+  step(25, "Interrogation des portails sélectionnés...");
 
   const portals = Array.from(document.querySelectorAll(".portal-cb:checked")).map((el) => el.value);
-  const customUrls = document.getElementById("custom-urls-input").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+  const customUrls = (document.getElementById("custom-urls-input")?.value || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
   const apify = {
-    enabled: document.getElementById("apify-enabled-input").checked,
-    token: document.getElementById("apify-token-input").value.trim(),
-    actorId: document.getElementById("apify-actor-input").value.trim(),
+    enabled: Boolean(document.getElementById("apify-enabled-input")?.checked),
+    token: (document.getElementById("apify-token-input")?.value || "").trim(),
+    actorId: (document.getElementById("apify-actor-input")?.value || "").trim(),
     mode: "run-sync"
   };
 
@@ -337,7 +284,7 @@ async function runMultiSiteScrape() {
     });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const data = await resp.json();
-    step(85, "2/2 • Dédoublonnage et scoring /10...");
+    step(85, "Dédoublonnage et scoring /10...");
 
     const incoming = Array.isArray(data.items) ? data.items : [];
     const seen = new Set();
@@ -350,14 +297,12 @@ async function runMultiSiteScrape() {
     state.jobs = merged;
     saveS(STORAGE_KEYS.JOBS, state.jobs);
 
-    document.getElementById("scraper-diag-badge").textContent = `✅ ${incoming.length} extraites`;
-    document.getElementById("source-banner-text").textContent = `✅ ${(data.diagnostics || []).join(" • ")}`;
-    setStatus(false, "COLLECTE TERMINÉE");
-    showToast(`${incoming.length} nouvelle(s) offre(s) ajoutée(s) !`, "ok");
+    document.getElementById("source-banner-text").textContent = (data.diagnostics || []).join(" • ") || "Collecte terminée";
+    setStatus(false, "À jour");
+    showToast(`${incoming.length} nouvelle(s) offre(s) collectée(s) !`, "ok");
   } catch (err) {
-    document.getElementById("scraper-diag-badge").textContent = `⚠️ Mode autonome (${err.message})`;
-    showToast("API distante non joignable : offres locales conservées.", "warn");
-    setStatus(false, "MODE AUTONOME");
+    setStatus(false, "Mode local");
+    showToast("API non joignable : données locales conservées.", "warn");
   } finally {
     step(100, "Terminé.");
     setTimeout(() => { panel.classList.add("hidden"); btn.disabled = false; }, 450);
@@ -365,34 +310,23 @@ async function runMultiSiteScrape() {
   }
 }
 
-// Génération d'un fichier HTML 100% autonome et transférable (CSS + JS + données actuelles)
 async function exportTransferableHtml() {
   try {
     const cssText = await fetch("/styles.css").then((r) => r.text());
+    const jsText = await fetch("/app.js").then((r) => r.text());
     const docClone = document.documentElement.cloneNode(true);
     const linkTag = docClone.querySelector('link[href="/styles.css"]');
-    if (linkTag) {
-      const styleEl = document.createElement("style");
-      styleEl.textContent = cssText;
-      linkTag.replaceWith(styleEl);
-    }
+    if (linkTag) { const s = document.createElement("style"); s.textContent = cssText; linkTag.replaceWith(s); }
     const scriptTag = docClone.querySelector('script[src="/app.js"]');
-    if (scriptTag) {
-      const inlineScript = document.createElement("script");
-      inlineScript.textContent = `window.__PRELOADED_JOBS__ = ${JSON.stringify(state.jobs)};\n` + (await fetch("/app.js").then((r) => r.text()));
-      scriptTag.replaceWith(inlineScript);
-    }
-    const html = "<!DOCTYPE html>\n" + docClone.outerHTML;
-    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    if (scriptTag) { const s = document.createElement("script"); s.textContent = `window.__PRELOADED_JOBS__ = ${JSON.stringify(state.jobs)};\n` + jsText; scriptTag.replaceWith(s); }
+    const blob = new Blob(["<!DOCTYPE html>\n" + docClone.outerHTML], { type: "text/html;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `job-digest-portable-${new Date().toISOString().slice(0, 10)}.html`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    showToast("Fichier HTML autonome téléchargé (prêt à transférer) !", "ok");
+    a.download = `job-digest-ethereal-${new Date().toISOString().slice(0, 10)}.html`;
+    document.body.appendChild(a); a.click(); a.remove();
+    showToast("HTML autonome téléchargé !", "ok");
   } catch (e) {
-    showToast("Erreur export HTML : " + e.message, "warn");
+    showToast("Export disponible depuis le site déployé.", "warn");
   }
 }
 
@@ -402,65 +336,105 @@ function openModal(id) {
   state.activeModalJobId = id;
   const tr = getTrack(id);
   const sb = document.getElementById("modal-score-badge");
-  sb.className = `score-dial ${scoreClass(j.score)} mono`;
-  sb.textContent = `SCORE ${j.score}/10`;
+  sb.className = `score-badge ${scoreClass(j.score)} tnum`;
+  sb.style.cssText = "width:auto;height:auto;padding:4px 10px;";
+  sb.textContent = `Score ${j.score}/10`;
   document.getElementById("modal-location-badge").textContent = `${j.location} • ${j.contract}`;
   document.getElementById("modal-date-badge").textContent = j.publishedDate;
   document.getElementById("modal-title").textContent = j.title;
-  document.getElementById("modal-org").textContent = `${j.organization}`;
+  document.getElementById("modal-org").textContent = j.organization;
   document.getElementById("modal-summary").textContent = j.summary;
   document.getElementById("modal-link-btn").href = j.url || "#";
-  document.getElementById("modal-tags").innerHTML = (j.matchedKeywords || []).map((k) => `<span class="tag-pill mono">${esc(k)}</span>`).join("");
+  document.getElementById("modal-tags").innerHTML = (j.matchedKeywords || []).map((k) => `<span class="mini-tag">${esc(k)}</span>`).join("");
   document.getElementById("modal-status-select").value = tr.status;
   document.getElementById("modal-notes-input").value = tr.notes || "";
   document.getElementById("detail-modal").classList.add("open");
 }
 
+function setViewMode(m) {
+  state.viewMode = m;
+  document.getElementById("table-view-container").classList.toggle("hidden", m !== "table");
+  document.getElementById("cards-view-container").classList.toggle("hidden", m !== "cards");
+  document.getElementById("view-table-btn").classList.toggle("active", m === "table");
+  document.getElementById("view-cards-btn").classList.toggle("active", m === "cards");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  renderCriteria();
+  renderKeywords();
   renderAll();
 
-  document.getElementById("apify-enabled-input").onchange = (e) => {
-    document.getElementById("led-apify").className = e.target.checked ? "led" : "led off";
-  };
   document.getElementById("run-search-btn").onclick = runMultiSiteScrape;
   document.getElementById("transfer-html-btn").onclick = exportTransferableHtml;
-  document.getElementById("toggle-criteria-btn").onclick = () => document.getElementById("criteria-grid").classList.toggle("hidden");
+  document.getElementById("open-config-btn").onclick = () => document.getElementById("config-modal").classList.add("open");
+  document.getElementById("manage-portals-btn").onclick = () => document.getElementById("config-modal").classList.add("open");
+  document.getElementById("close-config-btn").onclick = () => document.getElementById("config-modal").classList.remove("open");
+  document.getElementById("config-modal").onclick = (e) => { if (e.target.id === "config-modal") e.target.classList.remove("open"); };
+  document.getElementById("save-and-scrape-btn").onclick = () => { document.getElementById("config-modal").classList.remove("open"); runMultiSiteScrape(); };
 
-  document.querySelectorAll(".add-tag-btn").forEach((b) => b.onclick = () => {
-    const cat = b.dataset.cat, inp = document.querySelector(`.add-tag-input[data-cat="${cat}"]`), v = inp.value.trim();
-    if (v && !state.criteria[cat].includes(v)) { state.criteria[cat].push(v); saveS(STORAGE_KEYS.CRIT, state.criteria); inp.value = ""; renderCriteria(); }
+  document.querySelectorAll(".portal-cb").forEach((cb) => (cb.onchange = renderAll));
+
+  document.querySelectorAll(".nav-pill-btn").forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll(".nav-pill-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      const target = b.dataset.nav;
+      if (target === "config") {
+        document.getElementById("config-modal").classList.add("open");
+      } else if (target === "pdf") {
+        setViewMode("cards");
+        document.getElementById("offers-section").scrollIntoView({ behavior: "smooth" });
+      } else if (target === "offres") {
+        setViewMode("table");
+        document.getElementById("offers-section").scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
   });
 
-  document.querySelectorAll(".filter-loc-btn").forEach((b) => b.onclick = () => {
-    document.querySelectorAll(".filter-loc-btn").forEach((x) => x.classList.remove("active"));
-    b.classList.add("active"); state.filters.location = b.dataset.loc; renderAll();
-  });
-  document.querySelectorAll(".filter-score-btn").forEach((b) => b.onclick = () => {
-    document.querySelectorAll(".filter-score-btn").forEach((x) => x.classList.remove("active"));
-    b.classList.add("active"); state.filters.minScore = Number(b.dataset.score); renderAll();
-  });
-  document.getElementById("search-filter-input").oninput = (e) => { state.filters.search = e.target.value; renderAll(); };
-
-  const setV = (m) => {
-    state.viewMode = m;
-    document.getElementById("table-view-container").classList.toggle("hidden", m !== "table");
-    document.getElementById("cards-view-container").classList.toggle("hidden", m !== "cards");
-    document.getElementById("view-table-btn").classList.toggle("active", m === "table");
-    document.getElementById("view-cards-btn").classList.toggle("active", m === "cards");
+  document.getElementById("add-kw-btn").onclick = () => {
+    const inp = document.getElementById("add-kw-input");
+    const v = inp.value.trim();
+    if (v && !state.criteria.motsCles.includes(v)) {
+      state.criteria.motsCles.push(v);
+      saveS(STORAGE_KEYS.CRIT, state.criteria);
+      inp.value = "";
+      renderKeywords();
+      showToast(`Mot-clé ajouté : ${v}`);
+    }
   };
-  document.getElementById("view-table-btn").onclick = () => setV("table");
-  document.getElementById("view-cards-btn").onclick = () => setV("cards");
-  document.getElementById("print-pdf-btn").onclick = () => { const p = state.viewMode; setV("cards"); setTimeout(() => { window.print(); if (p === "table") setV("table"); }, 150); };
+
+  document.querySelectorAll(".filter-loc-btn").forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll(".filter-loc-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      state.filters.location = b.dataset.loc;
+      renderAll();
+    };
+  });
+
+  document.querySelectorAll(".filter-score-btn").forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll(".filter-score-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      state.filters.minScore = Number(b.dataset.score);
+      renderAll();
+    };
+  });
+
+  document.getElementById("search-filter-input").oninput = (e) => { state.filters.search = e.target.value; renderAll(); };
+  document.getElementById("view-table-btn").onclick = () => setViewMode("table");
+  document.getElementById("view-cards-btn").onclick = () => setViewMode("cards");
+  document.getElementById("print-pdf-btn").onclick = () => { const p = state.viewMode; setViewMode("cards"); setTimeout(() => { window.print(); if (p === "table") setViewMode("table"); }, 150); };
   document.getElementById("export-csv-btn").onclick = () => {
     const rows = getFiltered().map((j) => [j.score, j.sourceEngine, j.title, j.organization, j.location, j.contract, j.publishedDate, getTrack(j.id).status, j.url].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";"));
     const blob = new Blob(["\uFEFF" + ["Score;Source;Poste;Organisation;Lieu;Contrat;Date;Statut;Lien", ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "job-digest-multiportails.csv"; document.body.appendChild(a); a.click(); a.remove();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "job-digest-ethereal.csv"; document.body.appendChild(a); a.click(); a.remove();
     showToast("CSV exporté !");
   };
 
   document.getElementById("close-modal-btn").onclick = () => document.getElementById("detail-modal").classList.remove("open");
-  document.getElementById("detail-modal").onclick = (e) => { if (e.target.id === "detail-modal") document.getElementById("detail-modal").classList.remove("open"); };
+  document.getElementById("detail-modal").onclick = (e) => { if (e.target.id === "detail-modal") e.target.classList.remove("open"); };
   document.getElementById("modal-status-select").onchange = (e) => { if (state.activeModalJobId) { state.tracking[state.activeModalJobId] = { ...getTrack(state.activeModalJobId), status: e.target.value }; saveS(STORAGE_KEYS.TRACK, state.tracking); renderAll(); } };
   document.getElementById("modal-notes-input").oninput = (e) => { if (state.activeModalJobId) { state.tracking[state.activeModalJobId] = { ...getTrack(state.activeModalJobId), notes: e.target.value }; saveS(STORAGE_KEYS.TRACK, state.tracking); } };
 });
